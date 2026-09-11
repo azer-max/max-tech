@@ -1,0 +1,260 @@
+.providers-section {
+  padding: clamp(64px, 10vw, 120px) 0;
+}
+
+.providers-section h2 {
+  display: grid;
+  justify-items: center;
+  max-width: 860px;
+  margin: 16px auto 40px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.4vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.providers-section h2 span {
+  display: block;
+}
+
+.providers-section h2 em {
+  font-style: normal;
+  color: var(--color-cyan);
+}
+
+.providers-section .section-eyebrow {
+  justify-content: center;
+  width: 100%;
+}
+
+.providers-map {
+  position: relative;
+  width: min(100%, 1120px);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+}
+
+.providers-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.providers-line-glow {
+  stroke: rgba(30, 130, 200, 0.55);
+  stroke-width: 7px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: blur(3.5px);
+}
+
+.providers-line {
+  stroke: rgba(130, 210, 245, 0.95);
+  stroke-width: 1.4px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.providers-hub,
+.providers-dot,
+.providers-node {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.providers-hub,
+.providers-node-icon {
+  display: grid;
+  place-items: center;
+  background: #071018;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 10px 28px rgba(0, 6, 18, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.providers-hub {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--color-white);
+  z-index: 2;
+}
+
+.providers-pulse {
+  fill: #9ef7ff;
+  filter: drop-shadow(0 0 4px rgba(0, 240, 240, 0.95));
+  pointer-events: none;
+}
+
+.providers-node-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--color-white);
+  order: 2;
+  transition: box-shadow 0.2s var(--ease-max), border-color 0.2s var(--ease-max);
+}
+
+.providers-hub svg,
+.providers-node-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.providers-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e8eef4;
+  box-shadow: 0 0 10px rgba(120, 210, 255, 0.45);
+}
+
+.providers-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+
+.providers-node span {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.providers-node--top span {
+  order: 1;
+}
+
+.providers-node--bottom {
+  flex-direction: column-reverse;
+}
+
+.providers-node--left,
+.providers-node--right {
+  flex-direction: row;
+  gap: 10px;
+}
+
+.providers-node--right {
+  flex-direction: row-reverse;
+}
+
+.providers-node--left span,
+.providers-node--right span {
+  order: 0;
+}
+
+.providers-mobile {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 900px) {
+  .providers-map {
+    aspect-ratio: 4 / 3;
+  }
+
+  .providers-hub {
+    width: 40px;
+    height: 40px;
+  }
+
+  .providers-node-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .providers-node span {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .providers-map {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1.05;
+    max-width: 520px;
+  }
+
+  .providers-line-glow {
+    stroke-width: 5px;
+    filter: blur(2.5px);
+  }
+
+  .providers-line {
+    stroke-width: 1.2px;
+  }
+
+  .providers-hub {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .providers-hub svg,
+  .providers-node-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .providers-node {
+    gap: 4px;
+  }
+
+  .providers-node-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
+  .providers-node span {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .providers-node--left,
+  .providers-node--right {
+    gap: 5px;
+  }
+
+  .providers-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .providers-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .providers-map {
+    aspect-ratio: 1 / 1.12;
+  }
+
+  .providers-node span {
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .providers-pulse {
+    display: none;
+  }
+
+  .providers-hub,
+  .providers-node-icon {
+    transition: none !important;
+  }
+}
+

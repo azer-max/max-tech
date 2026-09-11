@@ -1,0 +1,33 @@
+.services-hero {
+  padding: 40px 0 20px;
+}
+
+.services-hero .page-container {
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--glass-sheen), var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.services-hero h1 {
+  margin: 16px 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 7vw, 80px);
+  line-height: 0.92;
+}
+
+.services-hero p:not(.section-eyebrow) {
+  max-width: 680px;
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.services-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}

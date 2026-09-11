@@ -1,0 +1,33 @@
+.services-cta {
+  padding: 0 0 120px;
+}
+
+.services-cta-panel {
+  padding: clamp(36px, 6vw, 56px);
+  border-radius: var(--radius-lg);
+  background: var(--glass-sheen), var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.services-cta h2 {
+  margin: 16px 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 0.96;
+}
+
+.services-cta-panel > p:not(.section-eyebrow) {
+  max-width: 620px;
+  margin-bottom: 28px;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.services-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}

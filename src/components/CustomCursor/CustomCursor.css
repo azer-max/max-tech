@@ -1,0 +1,47 @@
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition:
+    width 0.25s var(--ease-max),
+    height 0.25s var(--ease-max),
+    margin 0.25s var(--ease-max),
+    background 0.25s var(--ease-max),
+    box-shadow 0.25s var(--ease-max);
+}
+
+.custom-cursor.is-expanded {
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  background: rgba(0, 240, 240, 0.08);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 0 12px rgba(0, 240, 240, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.custom-cursor.is-card {
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  background: rgba(0, 240, 240, 0.08);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.28),
+    inset 0 0 16px rgba(0, 240, 240, 0.2);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor {
+    display: none;
+  }
+}

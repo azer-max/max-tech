@@ -1,0 +1,4 @@
+.domain-search-page {
+  padding-top: var(--nav-height);
+  min-height: 80vh;
+}

@@ -1,0 +1,80 @@
+.process-section {
+  padding: clamp(64px, 10vw, 120px) 0;
+  background: transparent;
+}
+
+.process-section h2 {
+  margin: 16px 0 48px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 0.92;
+}
+
+.process-line {
+  height: 1px;
+  margin-bottom: 36px;
+  background: rgba(0, 240, 240, 0.12);
+}
+
+.process-step {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--glass-sheen), var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.process-line-progress {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  background: var(--color-cyan);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.process-step span {
+  color: var(--color-cyan);
+  font-family: var(--font-display);
+}
+
+.process-step h3 {
+  margin: 12px 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+.process-step p {
+  color: var(--color-muted);
+}
+
+.process-step.is-active {
+  border-color: var(--glass-border-cyan);
+}
+
+.process-step.is-active h3 {
+  color: var(--color-cyan-bright);
+}
+
+@media (max-width: 992px) {
+  .process-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-step h3 {
+    font-size: 24px;
+  }
+}

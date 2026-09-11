@@ -1,0 +1,23 @@
+.register-hero {
+  padding: 40px 0 10px;
+}
+
+.register-hero .page-container {
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--glass-sheen), var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.register-hero h1 {
+  margin: 16px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 72px);
+}
+
+.register-hero p:last-child {
+  color: var(--color-muted);
+}

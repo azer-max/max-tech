@@ -1,0 +1,107 @@
+.site-footer {
+  padding: clamp(56px, 8vw, 80px) 0 28px;
+  background: var(--glass-sheen), var(--glass-fill);
+  border-top: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.site-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 40px;
+}
+
+.site-footer-logo {
+  width: 168px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 14px rgba(0, 240, 240, 0.2));
+}
+
+.site-footer p,
+.site-footer a {
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+}
+
+.site-footer h2 {
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.site-footer-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-footer a:hover {
+  color: var(--color-white);
+}
+
+.site-footer-social {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.site-footer-social a {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-fill-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.site-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.site-footer-bottom div {
+  display: flex;
+  gap: 20px;
+}
+
+@media (max-width: 992px) {
+  .site-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-footer-grid,
+  .site-footer-bottom {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .site-footer-logo {
+    width: 140px;
+  }
+
+  .site-footer-bottom div {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-footer-logo {
+    width: 120px;
+  }
+}

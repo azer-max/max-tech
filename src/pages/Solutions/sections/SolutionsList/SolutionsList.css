@@ -1,0 +1,29 @@
+.solutions-list {
+  padding: 40px 0 120px;
+}
+
+.solutions-list article {
+  padding: 32px;
+  margin-bottom: 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-sheen), var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.solutions-list h2 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 5vw, 36px);
+  margin-bottom: 10px;
+}
+
+.solutions-list p {
+  max-width: 560px;
+  color: var(--color-muted);
+}
+
+.solutions-list .max-button {
+  margin-top: 24px;
+}

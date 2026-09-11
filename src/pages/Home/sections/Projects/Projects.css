@@ -1,0 +1,118 @@
+.projects-section {
+  overflow: hidden;
+  padding: clamp(64px, 10vw, 120px) 0;
+  background: transparent;
+}
+
+.projects-heading h2 {
+  margin: 16px 0 48px;
+  max-width: 720px;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+}
+
+.projects-track {
+  display: flex;
+  gap: 24px;
+  padding: 0 40px 20px;
+  width: max-content;
+}
+
+.project-card {
+  width: min(72vw, 620px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--glass-sheen), var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.project-image {
+  overflow: hidden;
+  height: 340px;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-max);
+}
+
+.project-card:hover img {
+  transform: scale(1.06);
+}
+
+.project-copy {
+  position: relative;
+  padding: 28px;
+}
+
+.project-copy::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-cyan);
+  transition: width var(--transition-normal);
+}
+
+.project-card:hover .project-copy::before {
+  width: 72px;
+}
+
+.project-copy span,
+.project-copy p {
+  color: var(--color-muted);
+}
+
+.project-copy h3 {
+  margin: 8px 0 10px;
+  font-family: var(--font-display);
+  font-size: 32px;
+}
+
+.project-copy em {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--color-cyan);
+  transition: transform var(--transition-fast);
+}
+
+.project-card:hover em {
+  transform: translateX(8px);
+}
+
+.project-card:hover .project-copy h3,
+.project-card:hover .project-copy p {
+  color: var(--color-white);
+}
+
+@media (max-width: 992px) {
+  .projects-section {
+    padding: 80px 0;
+  }
+
+  .projects-track {
+    display: grid;
+    width: min(calc(100% - 32px), var(--container-width));
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .project-card {
+    width: 100%;
+  }
+
+  .project-image {
+    height: 240px;
+  }
+
+  .project-copy h3 {
+    font-size: 24px;
+  }
+}

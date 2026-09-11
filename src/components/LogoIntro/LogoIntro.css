@@ -1,0 +1,53 @@
+.logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: var(--color-navy);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.logo-intro-mark {
+  width: min(360px, 72vw);
+  padding: 28px;
+  border-radius: 32px;
+  background: var(--glass-sheen), var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  animation: max-intro-hold 2.4s var(--ease-max) forwards;
+}
+
+@media (max-width: 480px) {
+  .logo-intro-mark {
+    width: min(240px, 78vw);
+  }
+}
+
+@keyframes max-intro-hold {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-intro-mark {
+    animation: none;
+  }
+}
