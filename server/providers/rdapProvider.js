@@ -3,8 +3,8 @@ import {
   DEFAULT_EXTENSIONS,
   generateAlternatives,
   normalizeQuery,
-  PRICE_CATALOG,
 } from "./domainUtils.js";
+import { getHostingerPricing } from "./hostingerPricing.js";
 
 const RDAP_ENDPOINTS = {
   com: "https://rdap.verisign.com/com/v1/domain/",
@@ -82,9 +82,9 @@ async function lookupDomain(domain, extension) {
   }
 }
 
-function toResult(domain, available) {
+async function toResult(domain, available) {
   const ext = `.${domain.split(".").pop()}`;
-  const pricing = PRICE_CATALOG[ext] || PRICE_CATALOG.default;
+  const pricing = await getHostingerPricing(ext);
 
   return {
     domain,
@@ -93,7 +93,7 @@ function toResult(domain, available) {
     currency: pricing.currency,
     registrationPeriod: pricing.registrationPeriod,
     renewalPrice: available ? pricing.renewalPrice : null,
-    priceSource: "catalog",
+    priceSource: pricing.priceSource,
   };
 }
 
@@ -152,5 +152,6 @@ export async function checkDomainsWithRdap(payload) {
     results: lookups,
     alternatives,
     provider: "rdap",
+    pricingProvider: "hostinger",
   };
 }

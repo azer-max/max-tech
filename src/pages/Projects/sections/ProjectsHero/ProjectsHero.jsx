@@ -1,3 +1,4 @@
+import Button from "../../../../components/Button/Button.jsx";
 import "./ProjectsHero.css";
 
 export default function ProjectsHero() {
@@ -10,6 +11,11 @@ export default function ProjectsHero() {
           <br />
           lasting structure.
         </h1>
+        <p className="projects-page-hero-text">
+          Selected builds across commerce, AI, enterprise systems, mobile and cloud — designed
+          for real operations, not demos.
+        </p>
+        <Button to="/contact">Start a similar project →</Button>
       </div>
     </section>
   );

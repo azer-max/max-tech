@@ -16,10 +16,14 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
+    if (!open) return undefined;
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
     };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   return (
@@ -55,27 +59,27 @@ export default function Navbar() {
             <span />
           </button>
         </div>
-      </div>
 
-      <div className={`navbar-mobile ${open ? "is-open" : ""}`}>
-        <nav aria-label="Mobile">
-          {primaryNav.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === "/"}
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-          <Link to="/domain-search" onClick={() => setOpen(false)}>
-            Search Domain
-          </Link>
-          <Link className="navbar-talk" to="/contact" onClick={() => setOpen(false)}>
-            Let's Talk →
-          </Link>
-        </nav>
+        <div className={`navbar-mobile ${open ? "is-open" : ""}`}>
+          <nav aria-label="Mobile">
+            {primaryNav.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === "/"}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+            <Link to="/domain-search" onClick={() => setOpen(false)}>
+              Search Domain
+            </Link>
+            <Link className="navbar-talk" to="/contact" onClick={() => setOpen(false)}>
+              Let's Talk →
+            </Link>
+          </nav>
+        </div>
       </div>
     </header>
   );

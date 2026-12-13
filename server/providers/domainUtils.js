@@ -10,17 +10,18 @@ export const DEFAULT_EXTENSIONS = [
   ".app",
 ];
 
+/** Catalog prices in Egyptian Pounds (EGP). */
 export const PRICE_CATALOG = {
-  ".com": { price: 14.99, renewalPrice: 16.99, currency: "USD", registrationPeriod: 1 },
-  ".net": { price: 13.99, renewalPrice: 15.99, currency: "USD", registrationPeriod: 1 },
-  ".org": { price: 12.99, renewalPrice: 14.99, currency: "USD", registrationPeriod: 1 },
-  ".co": { price: 24.99, renewalPrice: 28.99, currency: "USD", registrationPeriod: 1 },
-  ".io": { price: 39.99, renewalPrice: 44.99, currency: "USD", registrationPeriod: 1 },
-  ".tech": { price: 9.99, renewalPrice: 49.99, currency: "USD", registrationPeriod: 1 },
-  ".ai": { price: 79.99, renewalPrice: 89.99, currency: "USD", registrationPeriod: 1 },
-  ".store": { price: 4.99, renewalPrice: 49.99, currency: "USD", registrationPeriod: 1 },
-  ".app": { price: 14.99, renewalPrice: 18.99, currency: "USD", registrationPeriod: 1 },
-  default: { price: 19.99, renewalPrice: 24.99, currency: "USD", registrationPeriod: 1 },
+  ".com": { price: 749, renewalPrice: 849, currency: "EGP", registrationPeriod: 1 },
+  ".net": { price: 699, renewalPrice: 799, currency: "EGP", registrationPeriod: 1 },
+  ".org": { price: 649, renewalPrice: 749, currency: "EGP", registrationPeriod: 1 },
+  ".co": { price: 1249, renewalPrice: 1449, currency: "EGP", registrationPeriod: 1 },
+  ".io": { price: 1999, renewalPrice: 2249, currency: "EGP", registrationPeriod: 1 },
+  ".tech": { price: 499, renewalPrice: 2499, currency: "EGP", registrationPeriod: 1 },
+  ".ai": { price: 3999, renewalPrice: 4499, currency: "EGP", registrationPeriod: 1 },
+  ".store": { price: 249, renewalPrice: 2499, currency: "EGP", registrationPeriod: 1 },
+  ".app": { price: 749, renewalPrice: 949, currency: "EGP", registrationPeriod: 1 },
+  default: { price: 999, renewalPrice: 1249, currency: "EGP", registrationPeriod: 1 },
 };
 
 const LABEL_PATTERN = /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/;

@@ -14,16 +14,16 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.05fr 0.95fr;
   gap: 40px;
   align-items: center;
 }
 
 .hero-copy h1 {
-  margin: 18px 0 16px;
+  margin: 16px 0 14px;
   font-family: var(--font-display);
-  font-size: clamp(40px, 8vw, 92px);
-  line-height: 0.9;
+  font-size: var(--fs-hero);
+  line-height: 1.02;
   letter-spacing: -0.04em;
 }
 
@@ -38,15 +38,66 @@
 
 .hero-text {
   max-width: 520px;
-  margin: 18px 0 32px;
-  color: var(--color-muted);
+  margin: 16px 0 28px;
+  color: rgba(196, 208, 220, 0.92);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 14px;
   align-items: center;
+}
+
+.hero-actions .max-button-primary {
+  min-height: 56px;
+  padding-inline: 26px;
+  font-size: 15px;
+  color: #001020;
+  background: #00f0f0;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 12px 32px rgba(0, 240, 240, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.hero-actions .max-button-primary:hover {
+  background: #5cfcff;
+}
+
+.hero-actions .max-button-secondary {
+  opacity: 0.92;
+}
+
+.hero-domain {
+  margin-top: 28px;
+  max-width: 560px;
+}
+
+.hero-domain-label {
+  margin: 0 0 10px;
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero-domain .domain-search-box {
+  width: 100%;
+  margin: 0;
+}
+
+.hero-domain .domain-search-form input {
+  min-height: 52px;
+  padding: 0 20px;
+}
+
+.hero-domain .domain-search-form button {
+  min-width: 132px;
+  min-height: 40px;
+  margin: 6px;
+  font-size: 13px;
 }
 
 .hero-brand {
@@ -90,7 +141,8 @@
     margin: 0 auto;
   }
 
-  .hero-text {
+  .hero-text,
+  .hero-domain {
     margin-inline: auto;
   }
 
@@ -99,9 +151,15 @@
   }
 }
 
+@media (max-width: 768px) {
+  .hero-domain {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
   .hero-copy h1 {
-    font-size: clamp(36px, 12vw, 48px);
+    font-size: var(--fs-hero);
   }
 
   .hero-actions {

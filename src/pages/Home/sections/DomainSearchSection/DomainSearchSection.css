@@ -12,7 +12,7 @@
   margin: 16px auto 48px;
   max-width: 760px;
   font-family: var(--font-display);
-  font-size: clamp(40px, 7vw, 80px);
+  font-size: var(--fs-hero);
   line-height: 0.92;
 }
 
@@ -23,6 +23,8 @@
 
 .domain-section-orbit span {
   position: absolute;
+  z-index: 0;
+  pointer-events: none;
   color: var(--color-muted);
   letter-spacing: 0.16em;
   font-size: 12px;
@@ -34,6 +36,11 @@
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   animation: max-float 7s var(--ease-max) infinite;
+}
+
+.domain-section-orbit .domain-search-box {
+  position: relative;
+  z-index: 2;
 }
 
 .domain-section-orbit span:nth-child(1) {

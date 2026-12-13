@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import Button from "../../../../components/Button/Button.jsx";
+import DomainSearchBox from "../../../../components/DomainSearchBox/DomainSearchBox.jsx";
 import NetworkCanvas from "../../../../components/NetworkCanvas/NetworkCanvas.jsx";
 import MaxTechLogo from "../../../../components/MaxTechLogo/MaxTechLogo.jsx";
 import { gsap, prefersReducedMotion, registerGsap, useGSAP } from "../../../../lib/gsapSetup.js";
@@ -36,13 +37,9 @@ export default function Hero() {
         <div className="hero-copy">
           <p className="section-eyebrow">MAX TECH Digital Solutions</p>
           <h1>
-            Maximum
+            Maximum Technology.
             <br />
-            Technology.
-            <br />
-            Maximum
-            <br />
-            Impact.
+            Maximum Impact.
           </h1>
           <p className="hero-support">Building the technology behind tomorrow.</p>
           <p className="hero-text">
@@ -54,9 +51,11 @@ export default function Hero() {
             <Button to="/solutions" variant="secondary">
               Explore Solutions
             </Button>
-            <Button to="/domain-search" variant="ghost">
-              Search Domain
-            </Button>
+          </div>
+
+          <div className="hero-domain">
+            <p className="hero-domain-label">Quick domain check</p>
+            <DomainSearchBox compact redirectOnSearch inputId="hero-domain-query" />
           </div>
         </div>
         <div className="hero-brand">

@@ -15,6 +15,6 @@
 .domain-page-hero h1 {
   margin-top: 16px;
   font-family: var(--font-display);
-  font-size: clamp(44px, 7vw, 80px);
+  font-size: var(--fs-hero);
   line-height: 0.92;
 }

@@ -1,3 +1,112 @@
 .about-story .about-section {
   padding-top: 20px;
 }
+
+.about-values,
+.about-principles {
+  padding: 48px 0;
+}
+
+.about-values h2,
+.about-principles h2,
+.about-story-cta h2 {
+  margin: 12px 0 28px;
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-section);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.about-values-grid article,
+.about-principles-grid article {
+  padding: 24px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-sheen), var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.about-values-grid h3,
+.about-principles-grid h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.about-values-grid p,
+.about-principles-grid p {
+  margin: 0;
+  color: rgba(196, 208, 220, 0.9);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.about-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-principles-grid span {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  color: var(--color-cyan);
+  font-size: 20px;
+}
+
+.about-story-cta {
+  padding: 20px 0 100px;
+}
+
+.about-story-cta .page-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-sheen), var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+}
+
+.about-story-cta h2 {
+  margin: 0 0 10px;
+  max-width: none;
+  font-size: var(--fs-title);
+}
+
+.about-story-cta p {
+  margin: 0;
+  color: var(--color-muted);
+  max-width: 48ch;
+}
+
+@media (max-width: 992px) {
+  .about-principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .about-values-grid,
+  .about-principles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-story-cta .max-button {
+    width: 100%;
+  }
+}

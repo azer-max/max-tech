@@ -1,6 +1,6 @@
 import { useRef } from "react";
-import { Link } from "react-router-dom";
 import { services } from "../../../../data/services.js";
+import ServiceCard from "../../../../components/ServiceCard/ServiceCard.jsx";
 import BackgroundSystem from "../../../../components/BackgroundSystem/BackgroundSystem.jsx";
 import { gsap, prefersReducedMotion, registerGsap, useGSAP } from "../../../../lib/gsapSetup.js";
 import "./Services.css";
@@ -41,31 +41,14 @@ export default function Services() {
         <h2>What we do</h2>
 
         <div className="services-grid">
-          {services.map((service, index) => {
-            const Card = service.href ? Link : "article";
-
-            return (
-              <Card
-                key={service.title}
-                className={`service-card service-card-${index + 1}`}
-                to={service.href}
-                data-cursor="card"
-              >
-                <div className="service-card-grad" aria-hidden="true" />
-                <div className="service-card-sheen" aria-hidden="true" />
-                <div className="service-card-top">
-                  <span className="service-card-idx">{service.number}</span>
-                  <span className="service-card-chip">
-                    {service.href ? "Domain" : "Capability"}
-                  </span>
-                </div>
-                <div>
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                </div>
-              </Card>
-            );
-          })}
+          {services.map((service, index) => (
+            <ServiceCard
+              key={service.id}
+              service={service}
+              index={index}
+              to={service.href || `/services#${service.id}`}
+            />
+          ))}
         </div>
       </div>
     </BackgroundSystem>

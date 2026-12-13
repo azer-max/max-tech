@@ -13,8 +13,22 @@
 }
 
 .solutions-hero h1 {
-  margin-top: 16px;
+  margin: 16px 0 16px;
   font-family: var(--font-display);
-  font-size: clamp(44px, 7vw, 80px);
+  font-size: var(--fs-hero);
   line-height: 0.92;
+}
+
+.solutions-hero-text {
+  max-width: 52ch;
+  margin: 0 0 24px;
+  color: rgba(196, 208, 220, 0.9);
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.6;
+}
+
+.solutions-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
 }

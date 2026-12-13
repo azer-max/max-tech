@@ -8,6 +8,7 @@
 }
 
 .navbar-inner {
+  position: relative;
   width: min(calc(100% - 48px), var(--container-width));
   height: calc(100% - 16px);
   margin: 0 auto;
@@ -195,16 +196,25 @@
 
   .navbar-mobile {
     display: block;
-    position: fixed;
-    inset: var(--nav-height) 0 0;
+    position: absolute;
+    z-index: 50;
+    top: calc(100% + 10px);
+    right: 0;
+    left: auto;
+    width: min(280px, calc(100vw - 32px));
+    max-height: min(70vh, 420px);
+    overflow: auto;
+    padding: 0;
+    border-radius: 18px;
+    border: 1px solid var(--glass-border);
     background: var(--glass-sheen), var(--glass-fill-strong);
-    border-top: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
     backdrop-filter: var(--glass-filter-strong);
     -webkit-backdrop-filter: var(--glass-filter-strong);
-    transform: translateY(-8px);
     opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top right;
     pointer-events: none;
-    overflow: auto;
     transition:
       opacity var(--transition-fast),
       transform var(--transition-fast);
@@ -219,14 +229,32 @@
   .navbar-mobile nav {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    padding: 40px 24px calc(40px + env(safe-area-inset-bottom));
+    gap: 2px;
+    padding: 10px;
   }
 
   .navbar-mobile a {
-    font-size: clamp(22px, 7vw, 28px);
-    letter-spacing: 0.04em;
-    text-transform: none;
+    display: block;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .navbar-mobile a:hover,
+  .navbar-mobile a.active {
+    color: var(--color-white);
+    background: var(--glass-fill-soft);
+  }
+
+  .navbar-mobile .navbar-talk {
+    margin-top: 6px;
+    justify-content: center;
+    min-height: 40px;
+    text-align: center;
     color: var(--color-white);
   }
 }
@@ -235,5 +263,10 @@
   .navbar-logo .navbar-logo-mark {
     height: 32px;
     max-height: 32px;
+  }
+
+  .navbar-mobile {
+    right: 0;
+    width: min(260px, calc(100vw - 28px));
   }
 }

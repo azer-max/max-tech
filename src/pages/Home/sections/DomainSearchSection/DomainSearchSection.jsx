@@ -22,7 +22,7 @@ export default function DomainSearchSection() {
           {extensions.map((item) => (
             <span key={item}>{item}</span>
           ))}
-          <DomainSearchBox compact redirectOnSearch />
+          <DomainSearchBox compact inputId="home-domain-query" />
         </div>
       </div>
     </BackgroundSystem>

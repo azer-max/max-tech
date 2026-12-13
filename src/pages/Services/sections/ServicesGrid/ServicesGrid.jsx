@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { services } from "../../../../data/services.js";
+import ServiceCard from "../../../../components/ServiceCard/ServiceCard.jsx";
 import { gsap, prefersReducedMotion, registerGsap, useGSAP } from "../../../../lib/gsapSetup.js";
 import "./ServicesGrid.css";
 
@@ -15,7 +16,7 @@ export default function ServicesGrid() {
         return;
       }
 
-      gsap.from(".services-list-card", {
+      gsap.from(".service-card", {
         y: 24,
         opacity: 0,
         duration: 0.75,
@@ -44,22 +45,13 @@ export default function ServicesGrid() {
         </p>
 
         <div className="services-list">
-          {services.map((service) => (
-            <a
+          {services.map((service, index) => (
+            <ServiceCard
               key={service.id}
-              id={service.id}
-              className="services-list-card"
+              service={service}
+              index={index}
               href={`#${service.id}-detail`}
-              data-cursor="card"
-            >
-              <span>{service.number}</span>
-              <div>
-                <p className="services-list-eyebrow">{service.eyebrow}</p>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <span className="services-list-more">Read full scope →</span>
-              </div>
-            </a>
+            />
           ))}
         </div>
 

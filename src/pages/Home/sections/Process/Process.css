@@ -6,7 +6,7 @@
 .process-section h2 {
   margin: 16px 0 48px;
   font-family: var(--font-display);
-  font-size: clamp(40px, 6vw, 72px);
+  font-size: var(--fs-section);
   line-height: 0.92;
 }
 

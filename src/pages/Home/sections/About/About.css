@@ -12,11 +12,11 @@
 .about-grid h2 {
   margin: 16px 0 20px;
   font-family: var(--font-display);
-  font-size: clamp(40px, 6vw, 68px);
+  font-size: var(--fs-section);
   line-height: 0.92;
 }
 
-.about-grid p:last-child {
+.about-grid > div > p:last-child {
   max-width: 460px;
   color: var(--color-muted);
 }
@@ -48,13 +48,34 @@
     );
 }
 
+.about-purpose {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 32px;
+  margin-top: clamp(48px, 8vw, 88px);
+  padding-top: clamp(40px, 6vw, 64px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 @media (max-width: 992px) {
   .about-grid {
     grid-template-columns: 1fr;
   }
 
+  .about-purpose {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
   .about-visual img {
     height: 320px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-purpose {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }
 

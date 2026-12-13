@@ -1,0 +1,202 @@
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 280px;
+  padding: 28px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  color: var(--color-white);
+  text-decoration: none;
+  background: #001020;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.service-card:hover,
+.service-card:focus-visible {
+  transform: translateY(-8px) scale(1.01);
+  border-color: var(--glass-border-cyan);
+  box-shadow:
+    0 18px 40px rgba(0, 8, 20, 0.45),
+    0 0 0 1px rgba(0, 240, 240, 0.18);
+}
+
+.service-card-grad,
+.service-card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.service-card-grad {
+  z-index: 0;
+  background-size: 200% 200%;
+  animation: service-card-flow 9s ease infinite;
+}
+
+.service-card-sheen {
+  z-index: 0;
+  top: -50%;
+  left: -30%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: rotate(18deg);
+  animation: service-card-sweep 6s var(--ease-max) infinite;
+}
+
+.service-card-top,
+.service-card h3,
+.service-card p {
+  position: relative;
+  z-index: 1;
+}
+
+.service-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.service-card-idx {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2vw + 0.8rem, 2.75rem);
+  line-height: 0.8;
+  color: var(--color-cyan);
+}
+
+.service-card-gif {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  object-fit: contain;
+  background: transparent;
+  filter: drop-shadow(0 0 12px rgba(0, 240, 240, 0.22));
+  pointer-events: none;
+  transition: transform var(--transition-fast);
+}
+
+.service-card:hover .service-card-gif,
+.service-card:focus-visible .service-card-gif {
+  transform: scale(1.06);
+}
+
+.service-card h3 {
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  letter-spacing: -0.02em;
+}
+
+.service-card p {
+  color: rgba(220, 230, 238, 0.9);
+  line-height: 1.55;
+}
+
+.service-card-1 .service-card-grad {
+  background: linear-gradient(135deg, #001020, #002040 45%, #006080);
+}
+
+.service-card-2 .service-card-grad {
+  background: linear-gradient(135deg, #001030, #006080 50%, #00c8d8);
+}
+
+.service-card-3 .service-card-grad {
+  background: linear-gradient(135deg, #001020, #003050 40%, #00f0f0);
+}
+
+.service-card-4 .service-card-grad {
+  background: linear-gradient(135deg, #000910, #002040 48%, #0080a0);
+}
+
+.service-card-5 .service-card-grad {
+  background: linear-gradient(135deg, #001030, #004060 45%, #00d0e8);
+}
+
+.service-card-6 .service-card-grad {
+  background: linear-gradient(135deg, #001020, #002848 50%, #00a8c0);
+}
+
+.service-card-7 .service-card-grad {
+  background: linear-gradient(135deg, #000c18, #003050 42%, #00e0f0);
+}
+
+.service-card-8 .service-card-grad {
+  background: linear-gradient(135deg, #001028, #005070 48%, #00f0f0);
+}
+
+.service-card-9 .service-card-grad {
+  background: linear-gradient(135deg, #001020, #006080 40%, #00ffff);
+}
+
+@keyframes service-card-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes service-card-sweep {
+  0%,
+  100% {
+    transform: rotate(18deg) translateX(-300px);
+  }
+
+  50% {
+    transform: rotate(18deg) translateX(700px);
+  }
+}
+
+@media (max-width: 768px) {
+  .service-card {
+    min-height: 180px;
+    padding: 14px;
+  }
+
+  .service-card h3 {
+    font-size: 15px;
+  }
+
+  .service-card p {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .service-card-gif {
+    width: 40px;
+    height: 40px;
+  }
+
+  .service-card-idx {
+    font-size: 22px;
+  }
+
+  .service-card-top {
+    margin-bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card-grad,
+  .service-card-sheen {
+    animation: none !important;
+    transition: none !important;
+  }
+}

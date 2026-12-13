@@ -1,0 +1,16 @@
+Service icons from Flaticon (free license — attribution required).
+Converted to transparent animated WebP (white/pink backgrounds removed).
+
+- web.webp — coding https://www.flaticon.com/free-animated-icon/coding_17122565
+- mobile.webp — programmer https://www.flaticon.com/free-animated-icon/programmer_17122569
+- ai.webp — robot https://www.flaticon.com/free-animated-icon/robot_19021330
+- software.webp — server https://www.flaticon.com/free-animated-icon/server_18113628
+- cloud.webp — cloud-security https://www.flaticon.com/free-animated-icon/cloud-security_15713083
+- security.webp — shield https://www.flaticon.com/free-animated-icon/shield_12747600
+- commerce.webp — online-shopping https://www.flaticon.com/free-animated-icon/online-shopping_19011864
+- transform.webp — vision https://www.flaticon.com/free-animated-icon/vision_14251487
+- domain.webp — server-security https://www.flaticon.com/free-animated-icon/server-security_19014241
+
+Vision / Mission:
+- vision.webp — https://www.flaticon.com/free-animated-icon/vision_14251487
+- mission.webp — https://www.flaticon.com/free-animated-icon/target_6172513

@@ -1,4 +1,5 @@
 import Hero from "./sections/Hero/Hero.jsx";
+import MaxMeaning from "./sections/MaxMeaning/MaxMeaning.jsx";
 import DomainSearchSection from "./sections/DomainSearchSection/DomainSearchSection.jsx";
 import Services from "./sections/Services/Services.jsx";
 import Technology from "./sections/Technology/Technology.jsx";
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <div className="home-page">
       <Hero />
+      <MaxMeaning />
       <DomainSearchSection />
       <Services />
       <Technology />

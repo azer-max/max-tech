@@ -1,0 +1,213 @@
+.purpose-flip {
+  position: relative;
+  min-height: 280px;
+  outline: none;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-sheen), var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  overflow: hidden;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.purpose-flip:hover,
+.purpose-flip:focus-visible {
+  border-color: var(--glass-border-cyan);
+  transform: translateY(-4px);
+}
+
+.purpose-flip:focus-visible {
+  box-shadow: 0 0 0 2px rgba(0, 240, 240, 0.55);
+}
+
+.purpose-flip-front,
+.purpose-flip-back {
+  padding: 28px 24px;
+  transition: opacity 0.35s var(--ease-max), visibility 0.35s var(--ease-max);
+}
+
+.purpose-flip-front {
+  display: grid;
+  gap: 28px;
+  align-content: space-between;
+  min-height: 280px;
+}
+
+.purpose-flip-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.purpose-flip-icon {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 0 16px rgba(0, 240, 240, 0.28));
+  pointer-events: none;
+}
+
+.purpose-flip-front h3,
+.purpose-flip-back h3 {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1vw + 0.9rem, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.purpose-flip-hint {
+  color: var(--color-muted);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.purpose-flip-back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  opacity: 0;
+  visibility: hidden;
+  text-align: left;
+  overflow: auto;
+}
+
+.purpose-flip-back p:not(.section-eyebrow) {
+  margin: 8px 0 0;
+  color: rgba(196, 208, 220, 0.92);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.purpose-flip.is-flipped .purpose-flip-front {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.purpose-flip.is-flipped .purpose-flip-back {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Tablet / small landscape: keep 2 columns, make room for text */
+@media (max-width: 992px) and (min-width: 641px) {
+  .purpose-flip {
+    min-height: 260px;
+  }
+
+  .purpose-flip-front {
+    min-height: 260px;
+    padding: 22px 18px;
+    gap: 20px;
+  }
+
+  .purpose-flip-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .purpose-flip-front h3,
+  .purpose-flip-back h3 {
+    font-size: 1.2rem;
+  }
+
+  .purpose-flip-back {
+    padding: 22px 18px;
+  }
+
+  .purpose-flip-back p:not(.section-eyebrow) {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+}
+
+/* Phone: full-width cards so vision/mission text is fully readable */
+@media (max-width: 640px) {
+  .purpose-flip {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .purpose-flip-front {
+    min-height: 0;
+    gap: 14px;
+    padding: 18px 16px;
+  }
+
+  .purpose-flip-head {
+    gap: 12px;
+  }
+
+  .purpose-flip-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .purpose-flip-front h3,
+  .purpose-flip-back h3 {
+    margin: 4px 0 0;
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+
+  .purpose-flip-hint {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .purpose-flip-back {
+    position: relative;
+    inset: auto;
+    display: none;
+    gap: 6px;
+    padding: 0 16px 18px;
+    opacity: 1;
+    visibility: visible;
+    overflow: visible;
+  }
+
+  .purpose-flip-back .section-eyebrow,
+  .purpose-flip-back h3 {
+    display: none;
+  }
+
+  .purpose-flip-back p:not(.section-eyebrow) {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .purpose-flip.is-flipped .purpose-flip-front {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .purpose-flip.is-flipped .purpose-flip-front .purpose-flip-hint {
+    display: none;
+  }
+
+  .purpose-flip.is-flipped .purpose-flip-back {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .purpose-flip,
+  .purpose-flip-front,
+  .purpose-flip-back {
+    transition: none;
+  }
+
+  .purpose-flip-hint {
+    display: none;
+  }
+}

@@ -1,4 +1,8 @@
 import BackgroundSystem from "../../../../components/BackgroundSystem/BackgroundSystem.jsx";
+import { mission, vision } from "../../../../data/about.js";
+import visionGif from "../../../../assets/images/icons/vision.webp";
+import missionGif from "../../../../assets/images/icons/mission.webp";
+import PurposeFlipCard from "./PurposeFlipCard/PurposeFlipCard.jsx";
 import "./About.css";
 
 export default function About() {
@@ -25,6 +29,23 @@ export default function About() {
           />
           <span className="about-overlay" aria-hidden="true" />
         </div>
+      </div>
+
+      <div className="page-container about-purpose">
+        <PurposeFlipCard
+          eyebrow="Vision"
+          title="Max Tech Vision"
+          description={vision}
+          gifSrc={visionGif}
+          gifAlt="Animated vision icon"
+        />
+        <PurposeFlipCard
+          eyebrow="Mission"
+          title="Max Tech Mission"
+          description={mission}
+          gifSrc={missionGif}
+          gifAlt="Animated mission icon"
+        />
       </div>
     </BackgroundSystem>
   );

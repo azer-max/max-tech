@@ -5,3 +5,7 @@ dist
 .DS_Store
 *.log
 .cursor
+
+# macOS AppleDouble
+._*
+.DS_Store

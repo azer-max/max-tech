@@ -4,8 +4,9 @@
 
 .contact-form-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 48px;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: start;
 }
 
 .contact-form-grid form,
@@ -15,7 +16,7 @@
 }
 
 .contact-form-grid form {
-  gap: 20px;
+  gap: 18px;
   padding: 28px;
   border-radius: 24px;
   background: var(--glass-sheen), var(--glass-fill);
@@ -23,6 +24,13 @@
   box-shadow: var(--glass-shadow);
   backdrop-filter: var(--glass-filter);
   -webkit-backdrop-filter: var(--glass-filter);
+}
+
+.contact-form-grid form h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  letter-spacing: -0.03em;
 }
 
 .contact-form-grid input,
@@ -38,8 +46,12 @@
   -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
-.contact-form-grid aside {
-  align-self: start;
+.contact-aside {
+  display: grid;
+  gap: 18px;
+}
+
+.contact-aside-block {
   padding: 28px;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
@@ -49,20 +61,56 @@
   -webkit-backdrop-filter: var(--glass-filter);
 }
 
-.contact-form-grid aside p {
-  margin-bottom: 20px;
+.contact-aside-block h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 24px;
+}
+
+.contact-aside-block p {
+  margin: 0 0 20px;
+  color: rgba(196, 208, 220, 0.9);
+}
+
+.contact-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.contact-facts li {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 24, 42, 0.35);
+}
+
+.contact-facts strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  color: var(--color-cyan);
+}
+
+.contact-facts span {
   color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .contact-form-success {
   color: var(--color-cyan);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .contact-form-grid {
     grid-template-columns: 1fr;
   }
+}
 
+@media (max-width: 768px) {
   .contact-form-section {
     padding: 24px 0 80px;
   }

@@ -47,6 +47,13 @@ export default function Projects() {
               <h3>{project.name}</h3>
               <p>{project.services}</p>
               <p>{project.description}</p>
+              {project.results?.length ? (
+                <ul className="project-results">
+                  {project.results.slice(0, 2).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              ) : null}
               <em>→</em>
             </div>
           </article>
